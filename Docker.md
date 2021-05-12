@@ -60,23 +60,15 @@ Aqui vamos a crear un nuevo fichero al que llamaremos Dockerfile, sin ninguna ex
 
 ```
 FROM node:10-alpine as build-step
-
 RUN mkdir -p /app
-
 WORKDIR /app
-
 COPY package.json /app
-
 RUN npm install
-
 COPY . /app
-
 RUN npm run build
 
 #NGINX
-
 FROM nginx:latest
-
 COPY --from=build-step /app/dist/angular /usr/share/nginx/html
 ```
 
@@ -100,3 +92,43 @@ Ahora que tenemos nuestro Dockefile hecho, lo siguiente es montar nuestra imagen
 
 Una vez termine de ejecutarse la orden, podemos comprobar que la imagen se ha creado correctamente desde el apartado de "Images" en nuestra aplicación de Docker:
 
+![](https://user-images.githubusercontent.com/83341103/117959934-c88be680-b31c-11eb-85ad-44bed9b2357d.PNG)
+
+> ℹ️ También podemos comprobar las imagenes de docker ejecutando la orden: `docker images`.
+
+### Dockerfile Java
+Ahora vamos a crear el Dockerfile para nuestra parte de back-end. Lo primero es dirigirse al directorio donde se encunetra nuestra aplicación Java `C:\...\worspaces\main\jumpthequeue\java` y crear, como antes un fichero Dockerfile. Esta vez, dentro del Dockerfile pondremos los siguiente:
+
+```
+FROM maven:3.6-jdk-11 AS build
+WORKDIR /app
+COPY jtqj/ /app
+RUN mvn clean install
+
+FROM adoptopenjdk/openjdk11:jre-11.0.4_11-alpine
+WORKDIR /app
+COPY --from=build /app/server/target/jtqj-server-bootified.war /app/jumpthequeue.war
+ENTRYPOINT ["java","-jar","/app/jumpthequeue.war"]
+EXPOSE 8081
+```
+
+Lo que hace este Dockerfile es:
+1. `FROM` Especifica la imagen que vamos a utilizar (`maven:3.6-jdk-11`).
+2. `WORKDIR` Especificamos el directorio donde vamos a trabajar (`app`).
+3. `COPY` Copiamos todo lo que hay dentro de `jtqj/` en el directorio de trabajo.
+4. `RUN` Ejecutamos la orden `mvn clean install` para montar nuestra aplicación.
+5. `FROM` Especificamos que se va utilizar la imagen `adoptopenjdk/openjdk11:jre-11.0.4_11-alpine`.
+6. `WORKDIR` Especificamos el directorio de trabajo.
+7. `COPY` Copiamos el archivo war que se crea al ejecutar la orden `mvn clean install` al directorio de trabajo.
+8. `ENTRYPOINT` Ejecutamos la aplicación Java que acabamos de copiar en el directorio de trabajo.
+9. `EXPOSE` Indicamos en que puerto de nuestra máquina se ejecutara la aplicación.
+
+Ahora, como hemos hecho antes con la parte de angular ejecutaremos la orden de docker para montar la imagen:
+
+`docker build -t jump-the-queue/java .`
+
+Una vez termine de ejecutarse la orden podemos comprobar que la imagen se ha creado correctamente:
+
+![](https://user-images.githubusercontent.com/83341103/117962307-5f59a280-b31f-11eb-94f4-9b6e1c72bfa5.PNG)
+
+## Creación de los contenedores
