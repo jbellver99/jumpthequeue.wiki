@@ -1,11 +1,11 @@
-En este apartado se verá todo lo relativo a Docker, desde su intalación en nuestra máquina hasta la creación de imágenes desde un fichero Dockerfile y la creación de ficheros docker-compose para el despliegue de contenedores.
+In this section we will see everything related to Docker, from the installation of Docker in our local machine to the creation of images from a Dockerfile and the creation of docker-compose files for the deployment of our containers.
 
-## ¿Qué es Docker?
-La idea detras de Docker es crear contenedores ligeros y portables para las aplicaciones software que puedan ejecutarse en cualquier máquina con Docker instalado, independientemente del sistema operativo que la máquina tenga por debajo, facilitando asi tambien los despliegues.
+## What is Docker?
+The idea behind Docker is to create light and portable containers for the software applications that can be executed in any machine with Docker installed, independently of the operating system that the machine is working with, facilitating also the deployments.
 
 ![](https://sysadm.es/wp-content/uploads/2020/12/docker_logo.png)
 
-Docker me permite meter en un contenedor todas aquellas cosas que mi aplicación necesita para ser ejecutada y la propia aplicación. Así, yo puedo llevarme ese contenedor a cualquier máquina que tenga instalado docker y ejecutar la aplicación sin tener que hacer nada más. Yo ejecutaré mi aplicación desde el contenedor de docker, y dentro de él estarán todas las librerías y cosas que necesita dicha aplicación para funcionar correctamente.
+Docker allows me to put into a container everything that my application needs in order to be executed. So, I can take this container to any machine with Docker installed and execute my application with no need of doing anything else. I will execute mi application from the Docker container, and inside of it I will find all the libraries and things that my application needs in orden to work correctly.
 
 ## Instalación de Docker en nuestra máquina
 Lo primero que necesitamos para poder crear y lanzar a ejecución nuestras imagenes de Docker es instalar la aplicación de su página web, pulsando en el siguiente [enlace](https://www.docker.com/products/docker-app).
