@@ -99,3 +99,4 @@ Ahora que tenemos nuestro Dockefile hecho, lo siguiente es montar nuestra imagen
 > ℹ️ La opción -t en la orden especifica que nombre se le quiere poner a la imagen.
 
 Una vez termine de ejecutarse la orden, podemos comprobar que la imagen se ha creado correctamente desde el apartado de "Images" en nuestra aplicación de Docker:
+
