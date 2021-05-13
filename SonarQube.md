@@ -1,4 +1,4 @@
-What we are going to do in the following topics is creating a Jenkins pipeline which will include the use of SonarQube and Nexus. All of these services will be launched using a docker-compose file, but the explanation of each service will be on its corresponding topic. But we are going to create this file now.
+What we are going to do in the following chapters is creating a Jenkins pipeline which will include the use of SonarQube and Nexus. All of these services will be launched using a docker-compose file, but the explanation of each service will be on its corresponding chapter. But we are going to create this file now.
 
 First inside our main project directory (`C:\...\workspaces\main\jumpthequeue`) we will create a new folder called `cicd` where we will create a new docker-compose file with the following code:
 
@@ -112,3 +112,8 @@ Once your container is running, you will be able to access the SonarQube environ
 ![](https://user-images.githubusercontent.com/83341103/118117322-c6dd2400-b3eb-11eb-85d7-c3d756e902f4.PNG)
 
 For now this is it with SonarQube, we will come back afterwards to set up a few things in order to connect with Jenkins.
+
+
+***
+
+**Next Chapter**: [Nexus](https://github.com/jbellver99/jumpthequeue/wiki/Nexus)
