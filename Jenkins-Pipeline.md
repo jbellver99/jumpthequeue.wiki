@@ -1,0 +1,1 @@
+Now that we have everything set up lets start creating and building the pipelines for the build, test and deployment of our application.
