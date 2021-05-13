@@ -271,7 +271,7 @@ For saving our images in `.tar` files what we will do is, first of all place our
 
 We can check in the directory where we executed this instruction that our `.tar` files with our images have been created.
 
-### docker load instruction
+### Docker load instruction
 Now, for loading our files again into our Docker we will execute the following order in the directory where our `.tar` files are located, but first we will delete from our Docker the images that we have created in order to assure that the loading is done correctly.
 
 `docker load -i angular-image.tar` (For the Angular image).
