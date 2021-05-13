@@ -120,7 +120,7 @@ What this Dockerfile does is:
 5. `FROM` We specify that we are now going to use the image `adoptopenjdk/openjdk11:jre-11.0.4_11-alpine`.
 6. `WORKDIR` We specify the working directory.
 7. `COPY` We copy the `war` file created when executing he order `mvn clean install` into the working directory.
-8. `ENTRYPOINT` We execute thet Java application that we have just copied.
+8. `ENTRYPOINT` We execute the Java application that we have just copied.
 9. `EXPOSE` We indicate in which port of our computer the application will be executed.
 
 Now, as we did before with the Angular side, we will execute the Docker order to build our image:
@@ -132,3 +132,12 @@ Once it is finished, we can check that the image was correctly created:
 ![](https://user-images.githubusercontent.com/83341103/117962307-5f59a280-b31f-11eb-94f4-9b6e1c72bfa5.PNG)
 
 ## Creating the containers
+After creating the images for both parts of our application we are going to create the corresponding Docker containers in order to launch our application.
+Inside our machines terminal we will execute the following orders:
+
+`docker run --name jump-the-queue/angular -p 80:80 -d jump-the-queue/angular`
+
+`docker run --name jump-the-queue/java -p 8081:8080 -d jump-the-queue/java`
+
+What this does is creating a container based on the image that we specify at the end of the order. The `--name` option is for setting the name of our container, the `-p` option is for exposing the ports where our application will be launched and the `-d` option is for running our containers in the background.
+
