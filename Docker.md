@@ -135,9 +135,124 @@ Once it is finished, we can check that the image was correctly created:
 After creating the images for both parts of our application we are going to create the corresponding Docker containers in order to launch our application.
 Inside our machines terminal we will execute the following orders:
 
-`docker run --name jump-the-queue/angular -p 80:80 -d jump-the-queue/angular`
+`docker run --name jump-the-queue-angular -p 80:80 -d jump-the-queue/angular`
 
-`docker run --name jump-the-queue/java -p 8081:8080 -d jump-the-queue/java`
+`docker run --name jump-the-queue-java -p 8081:8080 -d jump-the-queue/java`
 
 What this does is creating a container based on the image that we specify at the end of the order. The `--name` option is for setting the name of our container, the `-p` option is for exposing the ports where our application will be launched and the `-d` option is for running our containers in the background.
 
+Once the execution is finished we can see that our containers are correctly built in our Docker application or executing the order: `docker container ls`.
+
+![](https://user-images.githubusercontent.com/83341103/118101365-d2beeb00-b3d7-11eb-996e-8160b3585f21.PNG)
+
+Now to check that everything is working correctly we can access our application in our web browser in the following urls:
+
+`http://localhost:80` for the Angular side.
+
+`http://localhost:8081/jumpthequeue` for the Java side.
+
+## Creating a reverse proxy
+What we are going to create now is a reverse proxy using a "docker-compose.yml" file. This will allow us to build and launch both containers at the same time and make them accessible in the same port.
+
+For making this, we will place ourselves in the main directory of our application (`C:\...\workspaces\main\jumpthequeue`) and we will create a file called "docker-compose.yml". Inside this file we will add the following code:
+
+```
+version: '3'
+
+services:
+    reverse-proxy:
+        build: 'reverse-proxy/'
+        container_name: 'jtq_reverse_proxy'
+        image: jump-the-queue/reverse-proxy:latest
+        ports:
+            - '80:80'
+            - '443:80'
+        networks:
+            - jump-the-queue
+        depends_on:
+            - java
+            - angular
+
+    angular:
+        build: 'angular/'
+        container_name: 'jtq_angular'
+        image: jump-the-queue/angular:latest
+        networks:
+            - jump-the-queue
+
+    java:
+        build: 'java/'
+        container_name: 'jtq_java'
+        image: jump-the-queue/java:latest
+        networks:
+            - jump-the-queue
+
+networks:
+    jump-the-queue:
+        driver: bridge
+```
+
+What we are doing here is telling Docker that we want to create three services (containers), one for our angular part, one for our java part and one named "reverse-proxy" which is going to depend on the other two services and is going to specify the ports where we want to launch our application. All of these services will be connected to the same network that we have create called "jump-the-queue".
+
+Before executing this file, we need to create first a Dockerfile for our reverse-proxy service. Inside the main directory of our application we will create a new folder called "reverse-proxy" where we are going to add the following files:
+
+1. Dockerfile:
+
+```
+FROM nginx:latest
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+```
+ A Dockerfile which uses the image `nginx:latest` (as it is going to be our server) and a `COPY` instruction which is going to copy a file named `nginx.conf` into the configuration folder of our nginx.
+
+2. nginx.conf:
+
+```
+server {
+    server_name _;
+    root /usr/share/nginx/html;
+
+        location / {
+            proxy_pass http://angular:80;
+            proxy_http_version  1.1;
+            proxy_cache_bypass  $http_upgrade;
+
+            proxy_set_header Upgrade            $http_upgrade;
+            proxy_set_header Connection         "upgrade";
+            proxy_set_header Host               $host;
+            proxy_set_header X-Real-Ip          $remote_addr;
+            proxy_set_header X-Forwarded-For    $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto  $scheme;
+            proxy_set_header X-Forwarded-Host   $host;
+            proxy_set_header X-Forwarded-Port   $server_port;
+        }
+
+        location /api {
+            proxy_pass http://java:8081/jumpthequeue;
+            proxy_http_version  1.1;
+            proxy_cache_bypass  $http_upgrade;
+
+            proxy_set_header Upgrade            $http_upgrade;
+            proxy_set_header Connection         "upgrade";
+            proxy_set_header Host               $host;
+            proxy_set_header X-Real-Ip          $remote_addr;
+            proxy_set_header X-Forwarded-For    $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto  $scheme;
+            proxy_set_header X-Forwarded-Host   $host;
+            proxy_set_header X-Forwarded_Port   $server_port;
+        }
+}
+```
+In this file what we specify is that when the user searches for the url `http://localhost` the Angular part of our app should show up and if the user searches for `http://localhost/api` the Java part of our app should show up.
+
+Now that we have all the files prepared lets get into launching our reverse proxy. Inside the directory where we created the docker-compose file (`C:\...\workspaces\main\jumpthequeue`) we will execute the following order:
+
+`docker-compose up -d`
+
+> ℹ️ Just as mentioned before the -d option is for running the container in the background.
+
+Once the order finishes its execution we can check that a new container with the three services is made:
+
+![](https://user-images.githubusercontent.com/83341103/118105222-685c7980-b3dc-11eb-97c5-edd5c041ebaf.PNG)
+
+Now we are able to access our application just by entering `http://localhost` for the Angular part and `http://localhost/api` for the Java part, without the need of specifying any port.
