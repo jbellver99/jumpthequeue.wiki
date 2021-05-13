@@ -31,3 +31,8 @@ As we already executed the order `docker-compose up -d` before and the nexus ser
 As we access the Nexus repository page we can see in the top right corner a button saying "Sing In". If it is the first time entering Nexus the username will be: `admin` and the password can be find inside a folder of the our Nexus container files. To see this password first execute the order: `docker container ls` to know the containers ID, then type the following order with the corresponding container ID: `docker exec -it "container ID" 
 
 Once you have entered you will be asked to change the password for future logins.
+
+
+***
+
+**Next Chapter**: [Jenkins](https://github.com/jbellver99/jumpthequeue/wiki/Jenkins)
