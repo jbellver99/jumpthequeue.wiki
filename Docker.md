@@ -256,3 +256,28 @@ Once the order finishes its execution we can check that a new container with the
 ![](https://user-images.githubusercontent.com/83341103/118105222-685c7980-b3dc-11eb-97c5-edd5c041ebaf.PNG)
 
 Now we are able to access our application just by entering `http://localhost` for the Angular part and `http://localhost/api` for the Java part, without the need of specifying any port.
+
+## Saving Docker images into files and uploading these files into Docker
+The last thing that we will see about Docker is how to save our images into files and how we can upload again this files into Docker.
+
+### Docker save instruction
+For saving our images in `.tar` files what we will do is, first of all place ourselves in the directory where we want to save them and then we will execute the following order:
+
+`docker save -o angular-image.tar jump-the-queue/angular` (For the Angular image).
+
+`docker save -o java-image.tar jump-the-queue/java` (For the Java image).
+
+`docker save -o reverse-proxy-image.tar jump-the-queue/reverse-proxy` (For the reverse proxy image).
+
+We can check in the directory where we executed this instruction that our `.tar` files with our images have been created.
+
+### docker load instruction
+Now, for loading our files again into our Docker we will execute the following order in the directory where our `.tar` files are located, but first we will delete from our Docker the images that we have created in order to assure that the loading is done correctly.
+
+´docker load -i angular-image.tar` (For the Angular image).
+
+´docker load -i java-image.tar` (For the Java image).
+
+´docker load -i reverse-proxy-image.tar` (For the reverse-proxy image).
+
+Once the execution of the instructions is finished, we can check inside our Docker application that the images have been successfully loaded.
