@@ -51,7 +51,7 @@ Now that we have Docker installed in our machine and it works correctly, we are 
 
 In order to create this images we are going to use some files called "Dockerfiles" which we will need to create. We will need to create a Dockerfile for the Angular side of our application and another Dockerfile for the Java side. We will be starting with the fron-end part.
 
-### Dockerfile angular
+### Dockerfile Angular
 First, what we need to do is place ourselves in the angular directory of our project.
 
 `C:\...\workspaces\main\jumpthequeue\angular`
@@ -88,16 +88,16 @@ Now that we have our Dockerfile done, the following step is to build our Docker 
 
 `docker build -t jump-the-queue/angular .`
 
-> ℹ️ La opción -t en la orden especifica que nombre se le quiere poner a la imagen.
+> ℹ️ The -t option in the order specifies how you do you want to name the image.
 
-Una vez termine de ejecutarse la orden, podemos comprobar que la imagen se ha creado correctamente desde el apartado de "Images" en nuestra aplicación de Docker:
+Once the order finishes its execution, we can check that the image has been created successfully in the "Images" tab inside our Docker application:
 
 ![](https://user-images.githubusercontent.com/83341103/117959934-c88be680-b31c-11eb-85ad-44bed9b2357d.PNG)
 
-> ℹ️ También podemos comprobar las imagenes de docker ejecutando la orden: `docker images`.
+> ℹ️ We can also check the Docker images by executing the order: `docker images`.
 
 ### Dockerfile Java
-Ahora vamos a crear el Dockerfile para nuestra parte de back-end. Lo primero es dirigirse al directorio donde se encunetra nuestra aplicación Java `C:\...\worspaces\main\jumpthequeue\java` y crear, como antes un fichero Dockerfile. Esta vez, dentro del Dockerfile pondremos los siguiente:
+Now it is time to create the Dockerfile for our back-end side. First of all we will go into the directory where our Java application is located `C:\...\worspaces\main\jumpthequeue\java` and create, as we did before, the Dockerfile. This time the Dockerfile will look a bit different, inside the Dockerfile we will write:
 
 ```
 FROM maven:3.6-jdk-11 AS build
@@ -112,23 +112,23 @@ ENTRYPOINT ["java","-jar","/app/jumpthequeue.war"]
 EXPOSE 8081
 ```
 
-Lo que hace este Dockerfile es:
-1. `FROM` Especifica la imagen que vamos a utilizar (`maven:3.6-jdk-11`).
-2. `WORKDIR` Especificamos el directorio donde vamos a trabajar (`app`).
-3. `COPY` Copiamos todo lo que hay dentro de `jtqj/` en el directorio de trabajo.
-4. `RUN` Ejecutamos la orden `mvn clean install` para montar nuestra aplicación.
-5. `FROM` Especificamos que se va utilizar la imagen `adoptopenjdk/openjdk11:jre-11.0.4_11-alpine`.
-6. `WORKDIR` Especificamos el directorio de trabajo.
-7. `COPY` Copiamos el archivo war que se crea al ejecutar la orden `mvn clean install` al directorio de trabajo.
-8. `ENTRYPOINT` Ejecutamos la aplicación Java que acabamos de copiar en el directorio de trabajo.
-9. `EXPOSE` Indicamos en que puerto de nuestra máquina se ejecutara la aplicación.
+What this Dockerfile does is:
+1. `FROM` Specifies the image that we are going to use (`maven:3.6-jdk-11`).
+2. `WORKDIR` We specify the working directory (`app`).
+3. `COPY` We copy everything inside `jtqj/` into the working directory.
+4. `RUN` We execute the order `mvn clean install` to build our application.
+5. `FROM` We specify that we are now going to use the image `adoptopenjdk/openjdk11:jre-11.0.4_11-alpine`.
+6. `WORKDIR` We specify the working directory.
+7. `COPY` We copy the `war` file created when executing he order `mvn clean install` into the working directory.
+8. `ENTRYPOINT` We execute thet Java application that we have just copied.
+9. `EXPOSE` We indicate in which port of our computer the application will be executed.
 
-Ahora, como hemos hecho antes con la parte de angular ejecutaremos la orden de docker para montar la imagen:
+Now, as we did before with the Angular side, we will execute the Docker order to build our image:
 
 `docker build -t jump-the-queue/java .`
 
-Una vez termine de ejecutarse la orden podemos comprobar que la imagen se ha creado correctamente:
+Once it is finished, we can check that the image was correctly created:
 
 ![](https://user-images.githubusercontent.com/83341103/117962307-5f59a280-b31f-11eb-94f4-9b6e1c72bfa5.PNG)
 
-## Creación de los contenedores
+## Creating the containers
