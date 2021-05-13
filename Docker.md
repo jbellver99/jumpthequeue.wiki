@@ -274,10 +274,10 @@ We can check in the directory where we executed this instruction that our `.tar`
 ### docker load instruction
 Now, for loading our files again into our Docker we will execute the following order in the directory where our `.tar` files are located, but first we will delete from our Docker the images that we have created in order to assure that the loading is done correctly.
 
-´docker load -i angular-image.tar` (For the Angular image).
+`docker load -i angular-image.tar` (For the Angular image).
 
-´docker load -i java-image.tar` (For the Java image).
+`docker load -i java-image.tar` (For the Java image).
 
-´docker load -i reverse-proxy-image.tar` (For the reverse-proxy image).
+`docker load -i reverse-proxy-image.tar` (For the reverse-proxy image).
 
 Once the execution of the instructions is finished, we can check inside our Docker application that the images have been successfully loaded.
