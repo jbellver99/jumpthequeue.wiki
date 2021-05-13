@@ -105,4 +105,10 @@ And now we are ready to go into `http://localhost:9000` and start setting up our
 ## Setting up SonarQube
 Once your container is running, you will be able to access the SonarQube environment by entering `http://localhost:9000` in your web browser. A login page will pop up asking you for the credentials, if it is the first time you access the page the username is `admin` and the password is `admin`, after entering you will be asked to change the password for future entries.
 
+![](https://user-images.githubusercontent.com/83341103/118116918-2f77d100-b3eb-11eb-9c2e-cc2edec9ca99.PNG)
+
+![](https://user-images.githubusercontent.com/83341103/118117247-a614ce80-b3eb-11eb-8e9e-492493b994d9.PNG)
+
+![](https://user-images.githubusercontent.com/83341103/118117322-c6dd2400-b3eb-11eb-85d7-c3d756e902f4.PNG)
+
 For now this is it with SonarQube, we will come back afterwards to set up a few things in order to connect with Jenkins.
