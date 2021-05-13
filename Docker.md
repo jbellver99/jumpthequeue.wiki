@@ -5,58 +5,58 @@ The idea behind Docker is to create light and portable containers for the softwa
 
 ![](https://sysadm.es/wp-content/uploads/2020/12/docker_logo.png)
 
-Docker allows me to put into a container everything that my application needs in order to be executed. So, I can take this container to any machine with Docker installed and execute my application with no need of doing anything else. I will execute mi application from the Docker container, and inside of it I will find all the libraries and things that my application needs in orden to work correctly.
+Docker allows me to put into a container everything that my application needs in order to be executed. So, I can take this container to any machine with Docker installed and execute my application with no need of doing anything else. I will execute mi application from the Docker container, and inside of it I will find all the libraries and things that my application needs in order to work correctly.
 
-## Instalación de Docker en nuestra máquina
-Lo primero que necesitamos para poder crear y lanzar a ejecución nuestras imagenes de Docker es instalar la aplicación de su página web, pulsando en el siguiente [enlace](https://www.docker.com/products/docker-app).
-Una vez tengamos el archivo descargado, hacemos docble-click sobre el para ejecutar el instalador. Sigue los pasos del instalador hasta que la instalación haya terminado.
+## Installing Docker in our machine
+The first thing that we need in order to create and launch our Docker images is installing Docker's application from its web page, available in the following [link](https://www.docker.com/products/docker-app).
+Once we have the file downloaded, we will make double click on it to execute the installer. Just follow the steps in the wizard installer until the installation is finished. 
 
-Ahora ya tenemos Docker instalado en nuestra máquina, pero si tratamos de ejecutarlo ahora el servidor de Docker no podra conectarse debido a que no tenemos un subsistema Linux instalado en nuestra máquina. Para ello ejecutaremos los siguientes pasos:
+Now we have Docker installed in our machine, but if we try to execute it the Docker server would not be able to connect as we need to install a Linux subsystem in our computer. For this we will follow this steps:
 
-### 1. Habilitación del subsistema de Windows para Linux
-Abre el PowerShell como administrador y ejecuta la siguiente orden:
+### 1. Enabling the Windows subsystem for Linux
+Open PowerShell as administrator and execute the following order:
 
 `dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart`
 
-### 2. Habilitación de la característica Maquina Virtual
-Abre el PowerShell como administrador y ejecuta:
+### 2. Enabling the virtual machine feature
+Open PowerShell as administrator and execute:
 
 `dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart`
 
-Reinicia la máquina para completar la instalación de WSL y la actualización a WSL2.
+Restart the machine to complete the WSL installation and the WSL2 update.
 
-### 3. Descarga del paquete de actualización del kernel de Linux
-1. Descargue la versión más reciente:
+### 3. Linux kernel update package download
+1. Download the latest version:
 [https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 
-2. Ejecuta el paquete de actualización que descargaste en el paso anterior. (Haga doble click para ejecutarlo. Se le pedirán permisos elevados. Seleccione "Sí" para aprobar esta instalación).
+2. Execute the update package downloaded in the previous step. (Double click on it to execute the package. Elevated permits will be asked. Select "Yes" to approve the installation).
 
-### 4. Definición de WSL 2 como versión predeterminada
-Abre PowerShell como administrador y ejecuta la siguiente orden para establecer WSL 2 como versión predeterminada al instalar una nueva distribución de Linux:
+### 4. Defining WSL 2 as the default version
+Open PowerShell as administrator and execute the following order to establish the WSL 2 version as the predefined when installing a new Linux distribution:
 
 `wsl --set-default-version 2`
 
-### 5. Instalación de la distribución de Linux que desees
-1. Abre [Microsoft Store](https://aka.ms/wslstore) y selecciona tu distribución de Linux favorita.
+### 5. Install of the Linux distribution that you want
+1. Open [Microsoft Store](https://aka.ms/wslstore) and select your favorite Linux distribution.
 
-2. En la página de la distribución, selecciona "Obtener".
+2. In the distribution page, select "Get".
 
-3. Inicia la distribución, tendrás que crear una cuenta de usuario y una contraseña para la nueva distribución de Linux.
+3. Start the distribution, you will have to create a username and a password for the new Linux distribution.
 
 
-Una vez instalada la distribución de Linux, simplemente reinicia la aplicación de Docker y podras ver como el servidor esta "Running".
+Once the Linux distribution is installed, simply restart the Docker application and you will be able to see that the server is now "Running".
 
-## Creación de imágenes mediante un Dockerfile
-Ahora que ya tenemos docker instalado en nuestra máquina y funciona correctamente, vamos a ponernos a crear las imágenes de nuestra aplicación.
+## Creating images using a Dockerfile
+Now that we have Docker installed in our machine and it works correctly, we are going to start creating the images of our application.
 
-Para crear estas imágenes utilizaremos unos ficheros llamados "Dockerfiles" que nosotros creearemos. Vamos a necesitar crear un Dockerfile para la parte de Angular y otro para la parte de Java. Empezaremos con la parte del front-end.
+In order to create this images we are going to use some files called "Dockerfiles" which we will need to create. We will need to create a Dockerfile for the Angular side of our application and another Dockerfile for the Java side. We will be starting with the fron-end part.
 
 ### Dockerfile angular
-Lo primero que debemos hacer es ir a la carpeta de angular de nuestro proyecto.
+First, what we need to do is place ourselves in the angular directory of our project.
 
 `C:\...\workspaces\main\jumpthequeue\angular`
 
-Aqui vamos a crear un nuevo fichero al que llamaremos Dockerfile, sin ninguna extensión. Dentro de `C:\...\worspaces\main\jumpthequeue\angular\Dockerfile` insertaremos lo siguiente:
+Here, we are going to create a new file called Dockerfile, without any extension. Inside `C:\...\worspaces\main\jumpthequeue\angular\Dockerfile` we will add the following code:
 
 ```
 FROM node:10-alpine as build-step
@@ -72,19 +72,19 @@ FROM nginx:latest
 COPY --from=build-step /app/dist/angular /usr/share/nginx/html
 ```
 
-A continuación se explicara que hace cada una de las ordenes del Dockerfile:
+Now we are going to explain what each of these orders do:
 
-1. `FROM` Especifica la imagen de Docker que vamos a utilizar (`node:10-alpine`).
-2. `RUN` Ejecuta la ordene especificada. En este caso: `mkdir -p /app` (creamos un nuevo directorio).
-3. `WORKDIR` Especifica el directorio donde trabajaremos. En este caso el directorio que acabamos de crear.
-4. `COPY` Ejecuta la orden de copiar. En nuestro caso el archivo `package.json` de la aplicación al nuevo directorio de trabajo
-5. `RUN` Ejecuta la orden `npm install` para installar las dependencias de nuestra aplicación.
-6. `COPY` Ejecuta la orden de copiar todo lo que hay en el direcotrio actual al nuevo directorio.
-7. `RUN` Ejecuta la orden `npm run build`. La cual crea una carpeta llamada `dist` con todo el código compilado de nuestra aplicación.
-8. `FROM` Especifica que ahora vamos a utilizar la imagen `nginx:latest` (ya que es el servidor que usaremos par alanzar nuestra aplicación).
-9. `COPY` Copia todo el código de la carpeta `/app/dist/angular` a la carpeta donde se encuntran las aplicación web de ngnix.
+1. `FROM` Specifies the Docker image that we are going to use (`node:10-alpine`).
+2. `RUN` Executes the specified. In this case: `mkdir -p /app` (create a new directory).
+3. `WORKDIR` Specifies the directory where we are going to work. In this case the directory that we have just created.
+4. `COPY` Executes the copy order. In our case we are copying the file `package.json` from the application into the new work directory.
+5. `RUN` Executes the order `npm install` in order to install the application dependencies.
+6. `COPY` Executes the order of copying everything that is the actual directory into the new directory.
+7. `RUN` Executes the order `npm run build`. Which creates a folder called `dist` with all the compiled classes of our application.
+8. `FROM` Specifies that we are now going to use the image `nginx:latest` (as it is the server that we will use to launch our application).
+9. `COPY` Copies all the code in the folder `/app/dist/angular` into the folder where the nginx web application are stored.
 
-Ahora que tenemos nuestro Dockefile hecho, lo siguiente es montar nuestra imagen de Docker. Para ello, desde el terminal de nuestra consola, en el directorio que se encuentra nuestro Dockerfile ejecutamos la siguiente orden:
+Now that we have our Dockerfile done, the following step is to build our Docker image. For doing this we will need to be inside the directory where the Dockerfile is located and execute the following order in our terminal:
 
 `docker build -t jump-the-queue/angular .`
 
