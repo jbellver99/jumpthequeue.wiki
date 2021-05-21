@@ -44,7 +44,7 @@ services:
     nexus:
         image: sonatype/nexus3
         ports:
-            - '8081:8081'
+            - '8085:8081'
             - '8090:8082'
         networks:
             - cicd
