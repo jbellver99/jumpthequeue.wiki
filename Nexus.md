@@ -38,7 +38,7 @@ Now we are going to create a repository which we will use to store the Docker im
 First head into the server and administrator tab in Nexus, then click on "Repositories" and in "Create repository". Select the type `docker (hosted)` (as we are going to store Docker images) and add the following information:
 
 1. `Name`: jump-the-queue
-2. `HTTP`: Check the box and add the port 8082
+2. `HTTP`: Check the box and add the port 8090
 3. `Enable Docker V1 API`: Check the box
 4. `Deployment policy`: Allow redeploy
 
