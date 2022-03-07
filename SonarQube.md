@@ -100,7 +100,7 @@ With this docker-compose set up we can now launch our containers using the order
 
 And now we are ready to go into `http://localhost:9000` and start setting up our SonarQube.
 
-> ⚠️ If the sonarqube container does not start, you should go into your Linux distribution and enter the following order: `sudo sysctl -w vm.max_map-count=262144`.
+> ⚠️ If the sonarqube container does not start, you should go into your Linux distribution and enter the following order: `sudo sysctl -w vm.max_map_count=262144`.
 
 ## Setting up SonarQube
 Once your container is running, you will be able to access the SonarQube environment by entering `http://localhost:9000` in your web browser. A login page will pop up asking you for the credentials, if it is the first time you access the page the username is `admin` and the password is `admin`, after entering you will be asked to change the password for future entries.
